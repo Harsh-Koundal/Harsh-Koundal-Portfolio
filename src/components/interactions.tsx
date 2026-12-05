@@ -1,7 +1,7 @@
 'use client';
 
-import {useEffect, useRef, useState, type FormEvent} from 'react';
-import {ArrowUpRight, Copy, Download, Mail, Menu, Moon, Sun, X} from 'lucide-react';
+import {useEffect, useRef, useState} from 'react';
+import {Download, Menu, Moon, Sun, X} from 'lucide-react';
 import {navigation, personal, quotes} from '@/data/portfolio';
 
 function toggleTheme() {
@@ -82,37 +82,4 @@ export function MotionSetup() {
 export function QuoteCarousel() {
   const [index,setIndex] = useState(0);
   return <div className="quote-panel"><span aria-hidden="true" className="quote-mark">“</span><blockquote aria-live="polite">{quotes[index]}</blockquote><div className="quote-controls">{quotes.map((_,i) => <button key={i} aria-label={`Quote ${i+1}`} aria-pressed={i === index} onClick={() => setIndex(i)}/>)}</div></div>;
-}
-
-export function Contact() {
-  const [copyStatus,setCopyStatus] = useState('');
-  const [formStatus,setFormStatus] = useState('');
-  async function copy() {
-    try {await navigator.clipboard.writeText(personal.email); setCopyStatus('Email copied.');}
-    catch {setCopyStatus('Select the email address to copy it.');}
-  }
-  function draft(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    const subject = encodeURIComponent(`Portfolio inquiry from ${form.get('name')}`);
-    const body = encodeURIComponent(`${form.get('message')}\n\nFrom ${form.get('name')} (${form.get('email')})`);
-    window.location.href = `mailto:${personal.email}?subject=${subject}&body=${body}`;
-    setFormStatus('Send the draft from your email app.');
-  }
-  return <div className="contact-grid">
-    <div>
-      <p>I’m always interested in meaningful engineering challenges, interesting products, and opportunities to build reliable software.</p>
-      <div className="email-row"><a href={`mailto:${personal.email}`}>{personal.email}</a><button className="icon-button" onClick={copy} aria-label="Copy email address"><Copy size={18}/></button></div>
-      <p className="small" role="status">{copyStatus}</p>
-      <a className="button secondary" href={`mailto:${personal.email}`}><Mail size={16}/> Email me</a>
-      <div className="social-links">{Object.entries(personal.socials).map(([name,url]) => <a key={name} href={url} target="_blank" rel="noreferrer">{name} <ArrowUpRight size={13}/></a>)}</div>
-    </div>
-    <form onSubmit={draft} className="contact-form">
-      <label>Your name<input required name="name" autoComplete="name" maxLength={100}/></label>
-      <label>Your email<input required name="email" type="email" autoComplete="email" maxLength={254}/></label>
-      <label>Message<textarea required name="message" rows={4} maxLength={2500}/></label>
-      <button className="button primary" type="submit">Open email draft <ArrowUpRight size={16}/></button>
-      <p role="status" className="small">{formStatus || 'Opens a draft in your email app.'}</p>
-    </form>
-  </div>;
 }

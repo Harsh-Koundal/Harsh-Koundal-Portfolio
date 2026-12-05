@@ -1,6 +1,7 @@
 import {ArrowUp, ArrowUpRight, Award} from 'lucide-react';
 import {Hero} from '@/components/hero';
-import {Contact, MotionSetup, Nav} from '@/components/interactions';
+import {MotionSetup, Nav} from '@/components/interactions';
+import {Contact} from '@/components/contact';
 import {Projects} from '@/components/projects';
 import {ProjectShowreel} from '@/components/project-showreel';
 import {Experience} from '@/components/experience';
