@@ -335,13 +335,13 @@ svg {flex-shrink:0}
 .tech-chip-logo > svg {color:#513ba0}
 .experience-record-footer .actions {margin-top:3px;padding-top:11px;border-top:1px solid var(--experience-border)}
 .experience-record-footer .button {border-radius:99px}
-.tool > svg,.academic > svg,.resume-panel > svg {color:var(--accent)}
+.tool > svg,.resume-panel > svg {color:var(--accent)}
 @media(max-width:740px) {
   .experience-grid {grid-template-columns:minmax(0,1fr)}
 }
 .purpose-grid,.toolbox-grid,.coding-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.purpose-grid article,.tool,.activity-panel,.academic,.resume-panel {background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:clamp(17px,3vw,32px)}
-.purpose-grid p,.tool p,.academic p,.resume-panel p {margin-top:8px}
+.purpose-grid article,.tool,.activity-panel,.resume-panel {background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:clamp(17px,3vw,32px)}
+.purpose-grid p,.tool p,.resume-panel p {margin-top:8px}
 .values {display:flex;gap:12px 24px;flex-wrap:wrap;color:var(--muted);padding:20px 0 0 19px}
 .quote-panel {border-left:1px solid var(--primary);margin-top:38px;padding:24px clamp(16px,4vw,55px);position:relative;background:linear-gradient(90deg,#151124,transparent)}
 .quote-mark {font:4rem/.8 var(--display);color:var(--accent)}
@@ -510,8 +510,31 @@ svg {flex-shrink:0}
 .codolio {align-content:center}
 .profile-symbol {display:block;color:var(--accent);font:700 3rem/1 var(--mono);margin-bottom:12px}
 .codolio p {margin:12px 0 16px}
-.academic,.resume-panel {display:flex;align-items:center;gap:clamp(13px,3vw,30px);flex-wrap:wrap}
-.academic > p,.resume-panel .actions {margin-left:auto}
+.academic-grid {display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(12px,2vw,22px)}
+.academic-degree,.academic-capstone {display:grid;align-content:start;gap:clamp(11px,1.5vw,19px);min-width:0;padding:clamp(16px,2.7vw,34px);border:1px solid var(--line);border-radius:15px;background:var(--surface)}
+.academic-degree-heading {display:flex;gap:12px;align-items:start}
+.academic-icon {flex:none;display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--accent)}
+.academic-degree h3,.academic-capstone h3 {font-size:clamp(1.24rem,2.55vw,2rem);line-height:1.13}
+.academic-degree h3 span {white-space:nowrap}
+.academic-degree-heading p {margin-top:5px}
+.academic-meta {display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:.84rem}
+.academic-meta > span {display:inline-flex;align-items:center}
+.academic-meta svg {margin-right:5px;color:var(--accent)}
+.academic-grade {margin:0;padding-top:12px;border-top:1px solid var(--line)}
+.academic-grade dt {color:var(--accent);font:650 .68rem/1.4 var(--mono);letter-spacing:.08em}
+.academic-grade dd {margin:4px 0 0;font:700 clamp(1.7rem,3.3vw,2.65rem)/1 var(--display);letter-spacing:-.05em}
+.academic-grade dd span {font-size:.52em;color:var(--muted)}
+.academic-capstone {--academic-glow:#222e55;background:radial-gradient(ellipse at 100% 0%,var(--academic-glow),transparent 70%),var(--surface)}
+[data-theme="light"] .academic-capstone {--academic-glow:#e6edff}
+.academic-capstone > p:not(.eyebrow) {font-size:.9rem}
+.academic-capstone .academic-award {display:flex;align-items:center;gap:8px;color:var(--text);font-weight:600}
+.academic-award svg {color:var(--accent)}
+.academic-capstone .text-link {justify-self:start;min-height:30px}
+@media(max-width:710px) {
+  .academic-grid {grid-template-columns:minmax(0,1fr)}
+}
+.resume-panel {display:flex;align-items:center;gap:clamp(13px,3vw,30px);flex-wrap:wrap}
+.resume-panel .actions {margin-left:auto}
 .resume-panel h2 {font-size:clamp(2rem,4.5vw,3.2rem)}
 .contact-grid {gap:clamp(21px,5vw,72px)}
 .email-row {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:19px}
@@ -606,7 +629,7 @@ svg {flex-shrink:0}
   .stats-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
   .stats-grid > div:nth-child(2) {border-right:0}
   .stats-grid > div:nth-child(-n+2) {border-bottom:1px solid var(--line)}
-  .academic > p,.resume-panel .actions {margin-left:0}
+  .resume-panel .actions {margin-left:0}
 }
 @media(max-width:400px) {
   .toolbox-grid,.purpose-grid {grid-template-columns:minmax(0,1fr)}

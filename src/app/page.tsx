@@ -1,4 +1,4 @@
-import {ArrowUp, ArrowUpRight, Award, GraduationCap} from 'lucide-react';
+import {ArrowUp, ArrowUpRight, Award} from 'lucide-react';
 import {Hero} from '@/components/hero';
 import {Contact, MotionSetup, Nav} from '@/components/interactions';
 import {Projects} from '@/components/projects';
@@ -9,6 +9,7 @@ import {TechnologyStack} from '@/components/technology-stack';
 import {SectionHeading} from '@/components/section-heading';
 import {EngineeringToolbox} from '@/components/engineering-toolbox';
 import {Certifications} from '@/components/certifications';
+import {AcademicBackground} from '@/components/academic-background';
 import {achievements, personal} from '@/data/portfolio';
 
 export default function Home() {
@@ -32,15 +33,12 @@ export default function Home() {
         <SectionHeading id="toolbox-title" label="Development workflow" title="My Engineering" accent="Toolbox"/>
         <EngineeringToolbox/>
       </section>
+      <Certifications/>
       <section id="achievements" aria-labelledby="achievements-title" className="section shell">
         <SectionHeading id="achievements-title" label="Recognition" title="Career" accent="Achievements"/>
         <div className="toolbox-grid">{achievements.map(([title,issuer,description]) => <article className="tool" key={title}><Award size={22}/><h3>{title}</h3><p className="mono">{issuer}</p><p>{description}</p></article>)}</div>
       </section>
-      <Certifications/>
-      <section id="education" aria-labelledby="education-title" className="section shell">
-        <SectionHeading id="education-title" label="Education" title="Academic" accent="Background"/>
-        <div className="academic"><GraduationCap size={32}/><div><h3>Bachelor of Computer Applications</h3><p>Himachal Pradesh University, Shimla</p></div><p className="mono">2023–2026<br/>CGPA 7.95 / 10</p></div>
-      </section>
+      <AcademicBackground/>
       <section id="contact" aria-labelledby="contact-title" className="section shell">
         <SectionHeading id="contact-title" label="Contact" title="Let’s Build Something" accent="Meaningful"/>
         <Contact/>

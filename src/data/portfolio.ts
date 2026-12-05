@@ -12,7 +12,7 @@ export const personal = {
 
 export const navigation = [
   ['home', 'Home'], ['about', 'About'], ['experience', 'Experience'], ['projects', 'Projects'],
-  ['skills', 'Tech Stack'], ['toolbox', 'Toolbox'], ['achievements', 'Achievements'], ['certifications', 'Certifications'],
+  ['skills', 'Tech Stack'], ['toolbox', 'Toolbox'], ['certifications', 'Certifications'], ['achievements', 'Achievements'],
   ['education', 'Education'], ['contact', 'Contact'],
 ];
 
