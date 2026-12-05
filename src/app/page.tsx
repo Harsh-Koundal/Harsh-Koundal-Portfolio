@@ -1,4 +1,4 @@
-import {ArrowUp, ArrowUpRight, Award} from 'lucide-react';
+import {Award} from 'lucide-react';
 import {Hero} from '@/components/hero';
 import {MotionSetup, Nav} from '@/components/interactions';
 import {Contact} from '@/components/contact';
@@ -11,7 +11,8 @@ import {SectionHeading} from '@/components/section-heading';
 import {EngineeringToolbox} from '@/components/engineering-toolbox';
 import {Certifications} from '@/components/certifications';
 import {AcademicBackground} from '@/components/academic-background';
-import {achievements, personal} from '@/data/portfolio';
+import {SiteFooter} from '@/components/site-footer';
+import {achievements} from '@/data/portfolio';
 
 export default function Home() {
   return <>
@@ -45,10 +46,7 @@ export default function Home() {
         <Contact/>
       </section>
     </main>
-    <footer className="site-footer">
-      <div className="shell footer-inner"><div><a href="#home" className="logo">HK<span className="period">.</span></a><strong>{personal.name}</strong><p>{personal.title}</p></div><div><div className="social-links">{Object.entries(personal.socials).map(([name,url]) => <a key={name} href={url} target="_blank" rel="noreferrer">{name}<ArrowUpRight size={13}/></a>)}</div><div className="social-links"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div></div><a href="#home" className="icon-button" aria-label="Back to top"><ArrowUp size={20}/></a></div>
-      <div className="shell copyright mono">© {new Date().getUTCFullYear()} {personal.name}</div>
-    </footer>
+    <SiteFooter/>
     <MotionSetup/>
   </>;
 }

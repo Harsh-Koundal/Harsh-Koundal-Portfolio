@@ -3,14 +3,7 @@
 import Image from 'next/image';
 import {useState, type FormEvent} from 'react';
 import {ArrowUpRight, Copy, Mail, Send} from 'lucide-react';
-import {personal} from '@/data/portfolio';
-
-const profiles = [
-  {name:'GitHub', image:'/icons/tech/github.svg', description:'Code and projects'},
-  {name:'LinkedIn', image:'/icons/tech/linkedin.svg', description:'Professional profile'},
-  {name:'LeetCode', image:'/icons/tech/leetcode.svg', description:'Problem solving'},
-  {name:'Codolio', image:'/icons/tech/codolio.png', description:'Coding activity'},
-] as const;
+import {onlineProfiles, personal} from '@/data/portfolio';
 
 export function Contact() {
   const [copyStatus,setCopyStatus] = useState('');
@@ -38,7 +31,7 @@ export function Contact() {
           {copyStatus && <p className="small contact-copy-status" role="status">{copyStatus}</p>}
         </div>
         <ul className="contact-profiles" aria-label="Online profiles">
-          {profiles.map(({name,image,description}) => (
+          {onlineProfiles.map(({name,image,description}) => (
             <li key={name}>
               <a href={personal.socials[name]} target="_blank" rel="noreferrer">
                 <span className="contact-profile-icon"><Image src={image} alt="" width={23} height={23}/></span>

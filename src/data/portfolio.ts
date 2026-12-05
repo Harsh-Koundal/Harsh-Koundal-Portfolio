@@ -10,6 +10,13 @@ export const personal = {
   },
 };
 
+export const onlineProfiles = [
+  {name:'GitHub', image:'/icons/tech/github.svg', description:'Code and projects'},
+  {name:'LinkedIn', image:'/icons/tech/linkedin.svg', description:'Professional profile'},
+  {name:'LeetCode', image:'/icons/tech/leetcode.svg', description:'Problem solving'},
+  {name:'Codolio', image:'/icons/tech/codolio.png', description:'Coding activity'},
+] as const;
+
 export const navigation = [
   ['home', 'Home'], ['about', 'About'], ['experience', 'Experience'], ['projects', 'Projects'],
   ['skills', 'Tech Stack'], ['toolbox', 'Toolbox'], ['certifications', 'Certifications'], ['achievements', 'Achievements'],
